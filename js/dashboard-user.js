@@ -1,0 +1,4 @@
+
+$(document.head).ready(function () {
+    
+})

@@ -1,0 +1,100 @@
+@charset "utf-8";
+
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap");
+
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  transition: 0.25s ease-in-out;
+  font-family: "Manrope", sans-serif;
+  scroll-behavior: smooth;
+}
+
+.font-12 {
+  font-size: 12px !important;
+}
+
+/* Overlay que cobre toda a tela */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(18, 18, 18, 0.95); /* fundo escuro semi-transparente */;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* Contêiner da espiral */
+.spiral {
+  position: relative;
+  width: 100px;
+  height: 100px;
+}
+
+/* Criamos círculos concêntricos que giram */
+.spiral div {
+  position: absolute;
+  border: 4px solid transparent;
+  border-top: 4px solid oklch(58.5% 0.233 277.117);
+  border-radius: 50%;
+  animation: spin 1.5s linear infinite;
+}
+
+.spiral div:nth-child(1) {
+  width: 30px;
+  height: 30px;
+  top: 35px;
+  left: 35px;
+  animation-duration: 1.2s;
+}
+
+.spiral div:nth-child(2) {
+  width: 50px;
+  height: 50px;
+  top: 25px;
+  left: 25px;
+  animation-duration: 1.5s;
+}
+
+.spiral div:nth-child(3) {
+  width: 70px;
+  height: 70px;
+  top: 15px;
+  left: 15px;
+  animation-duration: 1.8s;
+}
+
+.spiral div:nth-child(4) {
+  width: 90px;
+  height: 90px;
+  top: 5px;
+  left: 5px;
+  animation-duration: 2.1s;
+}
+
+/* Animação de rotação */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+  .spiral {
+    width: 60px;
+    height: 60px;
+  }
+
+  .spiral div:nth-child(1) { width: 18px; height: 18px; top: 21px; left: 21px; }
+  .spiral div:nth-child(2) { width: 30px; height: 30px; top: 15px; left: 15px; }
+  .spiral div:nth-child(3) { width: 45px; height: 45px; top: 7px; left: 7px; }
+  .spiral div:nth-child(4) { width: 60px; height: 60px; top: 0; left: 0; }
+}
